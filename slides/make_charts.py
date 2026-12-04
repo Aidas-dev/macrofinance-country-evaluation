@@ -67,7 +67,7 @@ def main() -> None:
     core = [before_core, latest_core]
     energy = [before_hicp - before_core, latest_hicp - latest_core]
     y = [0, 1]
-    fig, ax = plt.subplots(figsize=(4.5, 1.9))
+    fig, ax = plt.subplots(figsize=(4.5, 2.8))
     ax.barh(y, core, color="white", edgecolor=BLACK, linewidth=1.2)
     ax.barh(y, energy, left=core, color=BLACK, edgecolor=BLACK, linewidth=1.2)
     for i in y:
@@ -106,7 +106,7 @@ def main() -> None:
 
     # 2. Taylor rule: deposit rate against two benchmarks.
     taylor = res["taylor"]
-    fig, ax = plt.subplots(figsize=(7.5, 3.6))
+    fig, ax = plt.subplots(figsize=(4.5, 3.9))
     labels = ["Deposit rate", "Taylor, core", "Taylor, headline"]
     values = [taylor["deposit_pct"], taylor["core_pct"], taylor["headline_pct"]]
     ax.barh(labels, values, color=[BLACK, "white", "white"], edgecolor=BLACK, linewidth=1.2)
@@ -120,7 +120,7 @@ def main() -> None:
     savefig(fig, "taylor")
 
     # 3. Debt path: baseline, A and B over ten years.
-    fig, ax = plt.subplots(figsize=(9.5, 4.4))
+    fig, ax = plt.subplots(figsize=(7.5, 3.9))
     years = list(range(1, 11))
     base = res["baseline"]["debt_path_pct_gdp"]
     a = res["options"]["A"]["debt_path_pct_gdp"]
@@ -167,7 +167,7 @@ def main() -> None:
 
     # 4. Oil path: before the shock, the peak and next year.
     news = res["breaking_news"]
-    fig, ax = plt.subplots(figsize=(7.5, 3.6))
+    fig, ax = plt.subplots(figsize=(4.2, 3.9))
     oil = [
         vals["brent_oil_usd_bbl"]["before"],
         vals["brent_oil_usd_bbl"]["latest"],

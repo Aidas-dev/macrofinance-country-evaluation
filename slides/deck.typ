@@ -110,9 +110,9 @@
 // ---------------------------------------------------------------- Slide 2
 #slide("1 · Situation", "The shock in numbers")[
   #grid(
-    columns: (58%, 1fr),
+    columns: (62%, 1fr),
     column-gutter: 0.7cm,
-    [ #fig("assets/inflation.png", width: 7.5cm) ],
+    [ #fig("assets/inflation.png", width: 8.5cm) ],
     [
       #stat(res.display.oil_change, "Brent vs before")
       #v(0.25cm)
@@ -167,7 +167,7 @@
 
 // ---------------------------------------------------------------- Slide 6
 #slide("5 · Debt path", "Duration drives the difference")[
-  #fig("assets/debt_path.png", width: 9.5cm)
+  #fig("assets/debt_path.png", width: 10.2cm)
   #note[After ten years, debt is about 69% under A and 51% under B. Option A repeats its 2.0% cost every year. The ten-year path assumes the cap stays in place. A future government, or this one later, can change or remove it.]
 ]
 
