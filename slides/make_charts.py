@@ -84,11 +84,20 @@ def main() -> None:
             )
         ax.text(core[i] + energy[i] + 0.12, i, f"{core[i] + energy[i]:.1f}%", va="center", fontsize=12)
     ax.axvline(2.0, color=GRAY, linestyle="--", linewidth=1)
-    ax.text(2.1, -0.48, "2% target", fontsize=8, color=GRAY)
+    ax.text(
+        2.0,
+        1.62,
+        "2% target",
+        ha="center",
+        va="center",
+        fontsize=8,
+        color=GRAY,
+        bbox=dict(facecolor="white", edgecolor="none", pad=1.0),
+    )
     ax.set_yticks(y)
     ax.set_yticklabels(["Before", "Latest"], fontsize=9)
     ax.set_xlim(0, 8.6)
-    ax.set_ylim(-0.6, 1.5)
+    ax.set_ylim(-0.5, 1.8)
     ax.set_xlabel("Headline inflation, %", fontsize=9)
     ax.tick_params(axis="x", labelsize=8)
     ax.grid(axis="y", visible=False)

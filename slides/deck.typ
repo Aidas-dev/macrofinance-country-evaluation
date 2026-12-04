@@ -98,9 +98,9 @@
       #v(0.2cm)
       #text(size: 8.8pt, fill: vu-20)[A fiscal response to the energy shock in Country A.]
       #v(0.22cm)
-      #text(size: 9pt, fill: white)[Group presentation]
+      #text(size: 9pt, fill: white)[Group 2]
       #v(0.08cm)
-      #text(size: 7.5pt, fill: vu-20)[Ministry of Finance]
+      #text(size: 7.5pt, fill: vu-20)[Hypothetical proposal by the Ministry of Finance]
       #v(0.22cm)
       #text(size: 7.8pt, fill: white)[4 December 2026 · Country A · cross-sectional scenario]
     ]
@@ -227,6 +227,8 @@
       #text(font: display, size: 20pt, fill: white, weight: "bold")[Recommendation: B]
       #v(0.35cm)
       #text(size: 9pt, fill: vu-20)[Targeted, temporary, with a sunset.]
+      #v(0.2cm)
+      #text(size: 8.5pt, fill: vu-20)[Group 2 · hypothetical proposal by the Ministry of Finance]
       #v(0.45cm)
       #text(size: 9pt, fill: gold)[Questions and discussion are welcome.]
     ]
