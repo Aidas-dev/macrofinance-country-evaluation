@@ -1,0 +1,8 @@
+indicator,before,latest
+brent_oil_usd_bbl,70,120
+hicp_inflation_pct,2.5,7.0
+core_inflation_pct,2.5,3.0
+real_gdp_qoq_pct,0.6,0.0
+inflation_expectations_1y_pct,3,8
+deficit_pct_gdp,2.0,2.0
+public_debt_pct_gdp,40,40

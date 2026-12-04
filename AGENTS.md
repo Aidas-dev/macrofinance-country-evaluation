@@ -28,8 +28,8 @@ Typst deck styled on the VU wildcat theme. The scaffold mirrors the layout of
 ```bash
 uv sync                                     # .venv from uv.lock (Python 3.12+)
 uv run python scripts/<script>.py           # run an analysis script
-typst compile slides/deck.typ               # -> slides/deck.pdf
-typst compile slides/deck.typ '/tmp/deck-qa/{p}.png' --ppi 110   # page QA
+typst compile --root . slides/deck.typ               # -> slides/deck.pdf
+typst compile --root . slides/deck.typ '/tmp/deck-qa/{p}.png' --ppi 110   # page QA
 ```
 
 ## Conventions

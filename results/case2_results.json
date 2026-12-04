@@ -1,0 +1,204 @@
+{
+  "case": "Case 2: Pain at the Pump",
+  "date": "4 December 2026",
+  "assumptions": {
+    "potential_growth_qoq_pct": 0.5,
+    "r_star_pct": 0.5,
+    "inflation_target_pct": 2.0,
+    "deposit_rate_pct": 2.5,
+    "nominal_interest_rate_pct": 2.5,
+    "nominal_gdp_growth_pct": 2.0,
+    "base_deficit_pct_gdp": 2.0,
+    "base_debt_pct_gdp": 40.0
+  },
+  "indicators": [
+    {
+      "name": "Brent oil, $/bbl",
+      "before": "70",
+      "latest": "120"
+    },
+    {
+      "name": "HICP inflation, %",
+      "before": "2.5",
+      "latest": "7.0"
+    },
+    {
+      "name": "Core inflation, %",
+      "before": "2.5",
+      "latest": "3.0"
+    },
+    {
+      "name": "Real GDP growth, % q-o-q",
+      "before": "0.6",
+      "latest": "0.0"
+    },
+    {
+      "name": "1-year inflation expectations, %",
+      "before": "3",
+      "latest": "8"
+    },
+    {
+      "name": "Deficit, % of GDP",
+      "before": "2.0",
+      "latest": "2.0"
+    },
+    {
+      "name": "Public debt, % of GDP",
+      "before": "40",
+      "latest": "40"
+    }
+  ],
+  "output_gap": {
+    "potential_qoq_pct": 0.5,
+    "gap_pct": -0.5,
+    "label": "Negative, close to zero"
+  },
+  "taylor": {
+    "headline_pct": 9.75,
+    "core_pct": 3.75,
+    "deposit_pct": 2.5,
+    "gap_headline_pp": 7.25,
+    "stance": "Too loose"
+  },
+  "energy": {
+    "oil_change_pct": 71.4,
+    "headline_contribution_pp": 4.0
+  },
+  "baseline": {
+    "debt_1y_pct_gdp": 41.2,
+    "debt_2y_pct_gdp": 42.4,
+    "debt_10y_pct_gdp": 50.9
+  },
+  "options": {
+    "A": {
+      "name": "Universal cap",
+      "cost_pct_gdp": 2.0,
+      "deficit_pct_gdp": 4.0,
+      "debt_1y_pct_gdp": 43.2,
+      "debt_2y_pct_gdp": 46.3,
+      "debt_10y_pct_gdp": 69.2,
+      "output_pct_gdp": 0.8,
+      "inflation_pp": 0.5,
+      "ecb_hike_bp": 100
+    },
+    "B": {
+      "name": "Targeted transfers",
+      "cost_pct_gdp": 0.5,
+      "deficit_pct_gdp": 2.5,
+      "debt_1y_pct_gdp": 41.7,
+      "debt_2y_pct_gdp": 42.9,
+      "debt_10y_pct_gdp": 51.4,
+      "output_pct_gdp": 0.3,
+      "inflation_pp": 0.2,
+      "ecb_hike_bp": 50
+    }
+  },
+  "breaking_news": {
+    "oil_next_year_usd": 90.0,
+    "oil_vs_peak_pct": -25.0,
+    "oil_vs_pre_shock_pct": 28.6,
+    "wage_settlement_pct": 12.0,
+    "expectations_pct": 8.0
+  },
+  "recommendation": {
+    "option": "B",
+    "size_pct_gdp": 0.5,
+    "duration_months": 12,
+    "sunset": true,
+    "change_after_news": "Keep B, narrow targeting, review at six months"
+  },
+  "display": {
+    "oil_change": "+71%",
+    "hicp": "7.0%",
+    "core": "3.0%",
+    "gdp": "0.0%",
+    "expectations": "8%",
+    "output_gap": "-0.5%",
+    "taylor_headline": "9.8%",
+    "taylor_core": "3.8%",
+    "deposit": "2.5%",
+    "energy_contrib": "4.0 pp",
+    "a_cost": "2.0%",
+    "a_deficit": "4.0%",
+    "a_debt_1y": "43.2%",
+    "a_debt_10y": "69.2%",
+    "a_output": "+0.8%",
+    "a_inflation": "+0.5 pp",
+    "a_hike": "+100 bp",
+    "b_cost": "0.5%",
+    "b_deficit": "2.5%",
+    "b_debt_1y": "41.7%",
+    "b_debt_10y": "51.4%",
+    "b_output": "+0.3%",
+    "b_inflation": "+0.2 pp",
+    "b_hike": "+50 bp",
+    "oil_next_year": "$90",
+    "oil_vs_peak": "-25%",
+    "oil_vs_pre": "+28.6%",
+    "wage": "12%"
+  },
+  "options_table": [
+    {
+      "metric": "Cost, % of GDP",
+      "a": "2.0%",
+      "b": "0.5%"
+    },
+    {
+      "metric": "Deficit after, % of GDP",
+      "a": "4.0%",
+      "b": "2.5%"
+    },
+    {
+      "metric": "Debt after 1 year, % of GDP",
+      "a": "43.2%",
+      "b": "41.7%"
+    },
+    {
+      "metric": "Debt after 10 years, % of GDP",
+      "a": "69.2%",
+      "b": "51.4%"
+    },
+    {
+      "metric": "Output effect, % of GDP",
+      "a": "+0.8%",
+      "b": "+0.3%"
+    },
+    {
+      "metric": "Inflation effect",
+      "a": "+0.5 pp",
+      "b": "+0.2 pp"
+    },
+    {
+      "metric": "ECB response (scenario)",
+      "a": "+100 bp",
+      "b": "+50 bp"
+    }
+  ],
+  "impacts_table": [
+    {
+      "metric": "Output, % of GDP",
+      "a": "+0.8%",
+      "b": "+0.3%"
+    },
+    {
+      "metric": "Inflation",
+      "a": "+0.5 pp",
+      "b": "+0.2 pp"
+    },
+    {
+      "metric": "Deficit, % of GDP",
+      "a": "4.0%",
+      "b": "2.5%"
+    },
+    {
+      "metric": "Debt after 1 year, % of GDP",
+      "a": "43.2%",
+      "b": "41.7%"
+    },
+    {
+      "metric": "Debt after 10 years, % of GDP",
+      "a": "69.2%",
+      "b": "51.4%"
+    }
+  ]
+}

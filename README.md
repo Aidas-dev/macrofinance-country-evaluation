@@ -28,7 +28,7 @@ Requires uv and Typst 0.15 or newer.
 
 ```bash
 uv sync                       # builds .venv from uv.lock
-typst compile slides/deck.typ # builds slides/deck.pdf
+typst compile --root . slides/deck.typ # builds slides/deck.pdf
 ```
 
 On NixOS, uv's downloaded CPython cannot execute, and binary wheels need the gcc runtime
@@ -45,8 +45,8 @@ uv run python -c "import pandas, numpy, statsmodels, matplotlib; print('ok')"
 
 ```bash
 uv run python scripts/<script>.py        # run an analysis script
-typst compile slides/deck.typ            # rebuild the deck
-typst compile slides/deck.typ '/tmp/deck-qa/{p}.png' --ppi 110   # one PNG per page
+typst compile --root . slides/deck.typ            # rebuild the deck
+typst compile --root . slides/deck.typ '/tmp/deck-qa/{p}.png' --ppi 110   # one PNG per page
 ```
 
 Scripts resolve their paths from the repository root, so `uv run` works from any directory.
