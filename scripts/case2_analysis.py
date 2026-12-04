@@ -95,6 +95,7 @@ def main() -> None:
             "debt_1y_pct_gdp": path[0],
             "debt_2y_pct_gdp": path[1],
             "debt_10y_pct_gdp": path[9],
+            "debt_path_pct_gdp": path,
             "output_pct_gdp": round(spec["cost"] * spec["multiplier"], 1),
             "inflation_pp": spec["inflation_pp"],
             "ecb_hike_bp": spec["ecb_hike_bp"],
@@ -173,7 +174,12 @@ def main() -> None:
             "oil_change_pct": round(oil_change, 1),
             "headline_contribution_pp": round(energy_contrib, 1),
         },
-        "baseline": {"debt_1y_pct_gdp": baseline[0], "debt_2y_pct_gdp": baseline[1], "debt_10y_pct_gdp": baseline[9]},
+        "baseline": {
+            "debt_1y_pct_gdp": baseline[0],
+            "debt_2y_pct_gdp": baseline[1],
+            "debt_10y_pct_gdp": baseline[9],
+            "debt_path_pct_gdp": baseline,
+        },
         "options": options,
         "breaking_news": {
             "oil_next_year_usd": oil_next_year,

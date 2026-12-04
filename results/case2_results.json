@@ -67,7 +67,19 @@
   "baseline": {
     "debt_1y_pct_gdp": 41.2,
     "debt_2y_pct_gdp": 42.4,
-    "debt_10y_pct_gdp": 50.9
+    "debt_10y_pct_gdp": 50.9,
+    "debt_path_pct_gdp": [
+      41.2,
+      42.4,
+      43.5,
+      44.6,
+      45.7,
+      46.8,
+      47.9,
+      48.9,
+      49.9,
+      50.9
+    ]
   },
   "options": {
     "A": {
@@ -77,6 +89,18 @@
       "debt_1y_pct_gdp": 43.2,
       "debt_2y_pct_gdp": 46.3,
       "debt_10y_pct_gdp": 69.2,
+      "debt_path_pct_gdp": [
+        43.2,
+        46.3,
+        49.4,
+        52.4,
+        55.4,
+        58.2,
+        61.1,
+        63.8,
+        66.6,
+        69.2
+      ],
       "output_pct_gdp": 0.8,
       "inflation_pp": 0.5,
       "ecb_hike_bp": 100
@@ -88,6 +112,18 @@
       "debt_1y_pct_gdp": 41.7,
       "debt_2y_pct_gdp": 42.9,
       "debt_10y_pct_gdp": 51.4,
+      "debt_path_pct_gdp": [
+        41.7,
+        42.9,
+        44.0,
+        45.1,
+        46.2,
+        47.3,
+        48.3,
+        49.4,
+        50.4,
+        51.4
+      ],
       "output_pct_gdp": 0.3,
       "inflation_pp": 0.2,
       "ecb_hike_bp": 50

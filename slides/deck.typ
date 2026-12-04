@@ -1,7 +1,7 @@
 // Case 2: Pain at the Pump - Typst deck.
 // Style follows the VU wildcat theme: 16x9 cm pages, burgundy titles, gold rule.
 // Build with: typst compile --root . slides/deck.typ
-// Numbers come from results/case2_results.json, written by scripts/case2_analysis.py.
+// Numbers come from results/case2_results.json; charts come from slides/make_charts.py.
 
 #let vu = rgb("#7D2035")
 #let vu-dark = rgb("#4B1320")
@@ -25,12 +25,12 @@
   margin: (top: 1.85cm, bottom: 0.75cm, x: 0.95cm),
 )
 #set text(font: sans, size: 9.5pt, fill: ink)
-#set par(leading: 0.56em, justify: false)
+#set par(leading: 0.65em, spacing: 1.2em, justify: false)
 #set list(
   marker: text(fill: vu, size: 0.85em)[•],
   indent: 0.5em,
   body-indent: 0.4em,
-  spacing: 0.42em,
+  spacing: 0.75em,
 )
 #set math.equation(numbering: none, block: true)
 #show math.equation.where(block: true): it => align(center, it)
@@ -55,8 +55,8 @@
 
 // Section sub-head inside a slide body.
 #let head2(body) = block(
-  above: 0.7em,
-  below: 0.25em,
+  above: 1.6em,
+  below: 1.3em,
   text(font: display, size: 10pt, weight: "bold", fill: vu-dark)[#body],
 )
 
@@ -109,75 +109,98 @@
 
 // ---------------------------------------------------------------- Slide 2
 #slide("1 · Situation", "The shock in numbers")[
-  #vtable(
-    (2.4fr, 0.8fr, 0.8fr),
-    ("Indicator", "Before", "Latest"),
-    res.indicators.map(r => (r.name, r.before, r.latest)),
-    size: 7.6pt,
+  #grid(
+    columns: (58%, 1fr),
+    column-gutter: 0.7cm,
+    [ #fig("assets/inflation.png", width: 7.5cm) ],
+    [
+      #stat(res.display.oil_change, "Brent vs before")
+      #v(0.25cm)
+      #stat(res.display.gdp, "real GDP growth")
+      #v(0.25cm)
+      #stat(res.display.expectations, "inflation expectations")
+    ],
   )
-  #note[Deficit stays at 2.0% of GDP and debt stays at 40% of GDP. The ECB raised the deposit rate from 2.0% to 2.5%. Households expect 8% inflation in one year.]
+  #note[Deficit 2.0% of GDP, debt 40% of GDP. Energy is 4.0 pp of the 7.0% headline.]
 ]
 
 // ---------------------------------------------------------------- Slide 3
-#slide("2 · Assessment", "A small negative gap and a too-loose ECB")[
+#slide("2 · Assessment", "A small negative gap")[
   #grid(
-    columns: (1fr, 1fr, 1fr),
+    columns: (1fr, 1fr),
     column-gutter: 0.4cm,
     stat(res.display.output_gap, "output gap"),
-    stat(res.display.taylor_headline, "Taylor rule"),
-    stat(res.display.deposit, "deposit rate"),
+    stat(res.display.core, "core inflation"),
   )
   #v(0.15cm)
   - Output gap (actual output minus potential output): negative, close to zero. Growth fell from 0.6% to 0.0% q-o-q, against 0.5% potential.
-  - Energy explains 4.0 pp of the 7.0% headline. Core inflation (inflation excluding energy) is 3.0%.
-  - The Taylor rule (a benchmark for the policy rate) gives 9.8% on headline inflation and 3.8% on core. At 2.5%, the ECB stance is too loose.
+  - Core inflation is 3.0%, above the 2% target. Energy explains 4.0 pp of the 7.0% headline.
+  - Expectations rose from 3% to 8%. The gap is small, so a large stimulus is not justified.
 
-  #note[Assumptions: potential growth 0.5% q-o-q, a neutral real rate of 0.5%, and a 2% target. The ECB can look through a supply shock, but 8% expectations and 12% wage deals support a tightening bias.]
+  #note[Potential growth: 0.5% q-o-q.]
 ]
 
 // ---------------------------------------------------------------- Slide 4
-#slide("3 · Options", "Universal cap or targeted transfers")[
+#slide("3 · ECB stance", "Too loose for a supply shock")[
+  #grid(
+    columns: (48%, 1fr),
+    column-gutter: 0.7cm,
+    [ #fig("assets/taylor.png", width: 6.6cm) ],
+    [
+      - The Taylor rule gives 9.8% on headline inflation and 3.8% on core. The deposit rate is 2.5%.
+      - The ECB can look through a supply shock, but 8% expectations and 12% wage demands support a tightening bias.
+    ],
+  )
+  #note[Taylor rule: neutral real rate 0.5%, target 2%, output gap -0.5%.]
+]
+
+// ---------------------------------------------------------------- Slide 5
+#slide("4 · Options", "Universal cap or targeted transfers")[
   #vtable(
     (1.6fr, 1.1fr, 1.1fr),
     ("", "A: universal cap", "B: targeted transfers"),
     res.options_table.map(r => (r.metric, r.a, r.b)),
     size: 7.3pt,
   )
-  #note[Option A has no end date, so its 2.0% cost repeats every year. Option B lasts 12 months. The debt path uses a 2.5% interest rate and 2% nominal growth. The ECB response is a scenario, not a forecast.]
-]
-
-// ---------------------------------------------------------------- Slide 5
-#slide("4 · Recommendation", "Choose B: targeted and temporary")[
-  #text(size: 11pt, fill: vu-dark, weight: "bold")[Option B: 0.5% of GDP for 12 months, with a sunset.]
-
-  #head2[Why B]
-  - It reaches low-income households and sound energy-intensive SMEs. It keeps the price signal.
-  - It raises the deficit to #res.display.b_deficit of GDP and debt to #res.display.b_debt_1y after one year. After ten years, debt is about #res.display.b_debt_10y, against #res.display.a_debt_10y under A.
-  - It adds 0.3% to output and 0.2 pp to inflation.
-
-  #head2[Why not A]
-  A universal cap costs #res.display.a_cost of GDP a year and has no end date. The output gap is only #res.display.output_gap, so a 2% impulse is four times too large. It also sends much of the money to households and firms that do not need help.
+  #note[Option A has no end date, so its 2.0% cost repeats every year. Option B lasts 12 months. The debt path uses a 2.5% interest rate and 2% nominal growth.]
 ]
 
 // ---------------------------------------------------------------- Slide 6
-#slide("5 · Breaking news", "Relief on oil, risk on wages")[
-  #grid(
-    columns: (1fr, 1fr, 1fr),
-    column-gutter: 0.4cm,
-    stat(res.display.oil_next_year, "Brent next year"),
-    stat(res.display.oil_vs_pre, "vs pre-shock"),
-    stat(res.display.wage, "wage deals"),
-  )
-  #v(0.15cm)
-  - Oil at \$90 is 25% below the \$120 peak but 28.6% above the \$70 starting point. This is relief, not a return to normal.
-  - Wage deals of 12% and expectations of 8% raise the risk of second-round inflation (wage and price responses). This risk argues against a broad cap.
-  - Keep B. Narrow the targeting, keep the 12-month sunset, and review at six months. Scale down if Brent stays at or below \$90.
-
-  #note[The direction of the recommendation does not change. The case for A weakens.]
+#slide("5 · Debt path", "Duration drives the difference")[
+  #fig("assets/debt_path.png", width: 9.5cm)
+  #note[After ten years, debt is about 69% under A and 51% under B. Option A repeats its 2.0% cost every year. The ten-year path assumes the cap stays in place. A future government, or this one later, can change or remove it.]
 ]
 
 // ---------------------------------------------------------------- Slide 7
-#slide("6 · Impacts", "A small impulse and contained debt")[
+#slide("6 · Recommendation", "Choose B: targeted and temporary")[
+  #text(size: 11pt, fill: vu-dark, weight: "bold")[Option B: 0.5% of GDP for 12 months, with a sunset.]
+
+  #head2[Why B]
+  - It reaches low-income households and sound energy-intensive SMEs, and it keeps the price signal.
+  - It raises the deficit to 2.5% of GDP and debt to 41.7% after one year.
+  - It adds 0.3% to output and 0.2 pp to inflation.
+
+  #head2[Why not A]
+  A universal cap costs 2.0% of GDP a year and has no end date. The output gap is only -0.5%, so a 2% impulse is four times too large.
+]
+
+// ---------------------------------------------------------------- Slide 8
+#slide("7 · Breaking news", "Relief on oil, risk on wages")[
+  #grid(
+    columns: (45%, 1fr),
+    column-gutter: 0.6cm,
+    [ #fig("assets/oil_path.png", width: 6.2cm) ],
+    [
+      - Oil at \$90 is 25% below the \$120 peak but 28.6% above the \$70 starting point.
+      - Wage deals of 12% and expectations of 8% raise second-round inflation risk.
+      - Keep B, narrow the targeting, and review at six months.
+    ],
+  )
+  #note[The direction of the recommendation does not change. The case for A weakens.]
+]
+
+// ---------------------------------------------------------------- Slide 9
+#slide("8 · Impacts", "A small impulse and contained debt")[
   #vtable(
     (1.9fr, 1fr, 1fr),
     ("Effect after one year", "A: cap", "B: transfers"),
@@ -191,7 +214,7 @@
   #note[The cap lowers measured headline inflation while it is in force. It raises core pressure and creates a rebound on exit.]
 ]
 
-// ---------------------------------------------------------------- Slide 8
+// ---------------------------------------------------------------- Slide 10
 #page(
   margin: 0pt,
   background: image("assets/facets.svg", width: 100%, height: 100%),
